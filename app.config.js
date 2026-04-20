@@ -5,10 +5,11 @@
  * - Set extra.googleWebClientId (or env GOOGLE_WEB_CLIENT_ID) for Google Sign-In + Drive.
  * - Notification copy lives in src/services/notificationConfig.ts (edited after build for stealth).
  */
-const withUserPresentReceiver = require('./plugins/withUserPresentReceiver');
+const withUserPresentReceiver = require('./plugins/withUserPresentReceiver.js');
 
 module.exports = {
   expo: {
+    
     name: 'JourneyGuard',
     slug: 'journeyguard',
     version: '1.0.0',
@@ -21,6 +22,10 @@ module.exports = {
       image: './assets/splash-icon.png',
       resizeMode: 'contain',
       backgroundColor: '#0f1419',
+    },"extra": {
+      "eas": {
+        "projectId": "a6edf8d2-dce0-4011-94dc-84c887e94ca1"
+      }
     },
     ios: {
       supportsTablet: false,
@@ -46,10 +51,15 @@ module.exports = {
       ],
     },
     extra: {
-      googleWebClientId: process.env.GOOGLE_WEB_CLIENT_ID ?? '',
+      googleWebClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID ?? IENT_ID ?? '',
+      "eas": {
+        "projectId": "a6edf8d2-dce0-4011-94dc-84c887e94ca1"
+      }
     },
     plugins: [
       withUserPresentReceiver,
+      'expo-asset',
+    
       [
         'expo-build-properties',
         {

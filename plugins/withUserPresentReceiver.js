@@ -4,7 +4,13 @@
  *
  * This implements “smart activation” on unlock without misleading notification content.
  */
-const { withDangerousMod, withAndroidManifest } = require('@expo/config-plugins');
+// Correct way for Expo SDK 52+
+const {
+  withAndroidManifest,
+  withDangerousMod,
+  AndroidConfig,     // if you still need it
+} = require('expo/config-plugins');
+
 const fs = require('fs');
 const path = require('path');
 
